@@ -1,0 +1,10 @@
+# ── Личное: НЕ публикуем в репозиторий ──
+Память/
+docs/
+STARTUP-KIT.md
+CLAUDE.md
+*.zip
+
+# ── Системные файлы macOS / временное ──
+.DS_Store
+.handoff_tmp/

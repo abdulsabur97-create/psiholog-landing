@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Александр · Психолог — запись на консультацию</title>
+<meta name="description" content="Психолог с 10-летней практикой. Работаю со взрослыми, парами, семьями и подростками — онлайн и очно. Запись на консультацию.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="page-frame">
+
+  <!-- ============ 1. Навигация ============ -->
+  <nav class="nav" id="nav" data-screen-label="Навигация">
+    <div class="container nav-inner">
+      <a class="logo" href="#hero">
+        <span class="logo-mark">А</span>
+        <span class="logo-text">Александр <small>Психолог · 10 лет практики</small></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="#hero" class="active">Главная</a></li>
+        <li><a href="#trust">Обо мне</a></li>
+        <li><a href="#audience">С чем работаю</a></li>
+        <li><a href="#pricing">Тарифы</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="#cta">Записаться</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile-меню -->
+  <div class="mobile-overlay" id="mobileOverlay">
+    <div class="mobile-overlay-top">
+      <a class="logo" href="#hero">
+        <span class="logo-mark">А</span>
+        <span class="logo-text">Александр</span>
+      </a>
+      <button class="mobile-close" id="mobileClose" aria-label="Закрыть меню">✕</button>
+    </div>
+    <ul class="mobile-links">
+      <li><a href="#hero">Главная</a></li>
+      <li><a href="#trust">Обо мне</a></li>
+      <li><a href="#audience">С чем работаю</a></li>
+      <li><a href="#pricing">Тарифы</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
+    </ul>
+    <a class="btn btn-primary btn-lg" href="#cta">Записаться на консультацию</a>
+  </div>
+
+  <!-- ============ 2. Hero ============ -->
+  <section class="hero" id="hero" data-screen-label="Hero">
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Психолог · 10 лет практики</span>
+          <h1 class="h1" id="heroTitle">Психолог, который <span class="accent-word">слышит</span> — и помогает <span class="accent-word">вернуть опору</span> и дышать спокойно</h1>
+          <p class="lead">10 лет частной практики. Работаю со взрослыми, парами, семьями и подростками — онлайн и очно. Помогаю там, где тревожно, тяжело или непонятно, что делать дальше.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#cta">Записаться на консультацию</a>
+            <a class="btn btn-secondary" href="#pricing">Смотреть тарифы</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-photo">
+            <div class="photo-note">⟶ фото: портрет Александра,<br>красный контровый свет на чёрном</div>
+          </div>
+          <div class="glass-card glass-expert">
+            <span class="glass-avatar"></span>
+            <span class="glass-expert-name">Александр ⟶ Фамилия <small>Психолог · ⟶ метод (КПТ)</small></span>
+          </div>
+          <div class="glass-card glass-proof">
+            <div class="glass-proof-num">1000+</div>
+            <small>довольных клиентов</small>
+          </div>
+          <div class="glass-card glass-cta">
+            <span class="glass-cta-text">Свободные слоты на этой неделе <small>ответ в течение дня</small></span>
+            <a class="btn btn-primary" href="#cta">Записаться</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row reveal">
+        <div class="stat">
+          <div class="stat-label">Опыт</div>
+          <div class="stat-value">10 лет</div>
+          <div class="stat-caption">частной практики</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Консультации</div>
+          <div class="stat-value">1000+</div>
+          <div class="stat-caption">проведённых сессий</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Результат</div>
+          <div class="stat-value">95%</div>
+          <div class="stat-caption">отмечают улучшение</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Формат</div>
+          <div class="stat-value">Онлайн / Очно</div>
+          <div class="stat-caption">удобно вам</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. Манифест ============ -->
+  <section class="section-lg" id="manifest" data-screen-label="Манифест">
+    <div class="container reveal">
+      <span class="eyebrow">Подход</span>
+      <p class="manifest-text">Я помогаю людям <span class="accent-word">услышать себя</span>, справиться с тревогой и <span class="accent-word">вернуть контроль</span> над собственной жизнью — бережно, без оценок и <span class="accent-word">в своём темпе</span>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. Блок доверия ============ -->
+  <section id="trust" data-screen-label="Блок доверия">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-card reveal">
+          <span class="eyebrow">Формат работы</span>
+          <h2 class="h2">Работаю <span class="accent-word">онлайн по всему миру</span> и очно ⟶ Город</h2>
+          <a class="btn btn-primary" href="#cta">Начать работу</a>
+          <div class="trust-photo">
+            <div class="photo-note">⟶ фото: кабинет, атмосферное,<br>тёплый красный тон</div>
+          </div>
+        </div>
+        <div class="trust-side reveal">
+          <p>Помогаю клиентам из ⟶ N городов и стран — от первой консультации до устойчивого результата.</p>
+          <div class="rating-block">
+            <div class="rating-glow"></div>
+            <div class="rating-stars">★★★★★</div>
+            <div class="rating-num">1000+</div>
+            <div class="rating-caption">консультаций проведено</div>
+          </div>
+          <div class="quote-card">
+            <p class="quote-text">«После первой встречи стало легче дышать. Александр помог увидеть то, что я не замечал годами.»</p>
+            <div class="quote-person">
+              <span class="glass-avatar"></span>
+              <span class="quote-name">⟶ Имя клиента <small>работали с тревожностью</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. С кем и с чем работаю ============ -->
+  <section class="section-lg" id="audience" data-screen-label="С чем работаю">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">С чем работаю</span>
+        <h2 class="h2">От первой тревоги — до <span class="accent-word">устойчивых изменений</span></h2>
+        <p class="lead">Без диагнозов с порога и универсальных советов. Сначала разбираемся в вашей ситуации, потом строим понятный план.</p>
+      </div>
+      <div class="audience-grid">
+        <div class="audience-card reveal">
+          <span class="audience-num">(01)</span>
+          <h3 class="h3">Взрослые</h3>
+          <p>Тревога, выгорание, самооценка, отношения, поиск себя.</p>
+          <div class="tag-row">
+            <span class="tag">Тревожность</span>
+            <span class="tag">Выгорание</span>
+            <span class="tag">Самооценка</span>
+            <span class="tag">Отношения</span>
+          </div>
+        </div>
+        <div class="audience-card reveal">
+          <span class="audience-num">(02)</span>
+          <h3 class="h3">Пары</h3>
+          <p>Конфликты, охлаждение, доверие, кризисы.</p>
+          <div class="tag-row">
+            <span class="tag">Конфликты</span>
+            <span class="tag">Доверие</span>
+            <span class="tag">Кризисы</span>
+          </div>
+        </div>
+        <div class="audience-card reveal">
+          <span class="audience-num">(03)</span>
+          <h3 class="h3">Семьи</h3>
+          <p>Конфликты поколений, развод, общий язык.</p>
+          <div class="tag-row">
+            <span class="tag">Поколения</span>
+            <span class="tag">Развод</span>
+            <span class="tag">Общий язык</span>
+          </div>
+        </div>
+        <div class="audience-card reveal">
+          <span class="audience-num">(04)</span>
+          <h3 class="h3">Дети и подростки</h3>
+          <p>Школа, эмоции, поведение, адаптация.</p>
+          <div class="tag-row">
+            <span class="tag">Школа</span>
+            <span class="tag">Эмоции</span>
+            <span class="tag">Адаптация</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. Как проходит работа ============ -->
+  <section id="process" data-screen-label="Как это работает">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Как это работает</span>
+        <h2 class="h2">Четыре шага до <span class="accent-word">первой консультации</span></h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <span class="process-num">1</span>
+          <h3>Заявка</h3>
+          <p>Оставляете заявку — отвечаю лично, без ботов и автоворонок.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="process-num">2</span>
+          <h3>Знакомство</h3>
+          <p>Коротко обсуждаем запрос и подбираем удобное время.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="process-num">3</span>
+          <h3>Консультация</h3>
+          <p>50–60 минут онлайн или очно. Безопасно и конфиденциально.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="process-num">4</span>
+          <h3>Дальше</h3>
+          <p>Вместе решаем, нужна ли разовая встреча или работа курсом.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. Тарифы ============ -->
+  <section class="section-lg" id="pricing" data-screen-label="Тарифы">
+    <div class="container">
+      <div class="section-head centered reveal">
+        <span class="eyebrow">Тарифы</span>
+        <h2 class="h2">Выберите <span class="accent-word">удобный формат</span> записи</h2>
+        <p class="lead">Содержание консультации одинаковое. Разница — только в скорости записи.</p>
+      </div>
+      <div class="pricing-grid">
+
+        <div class="price-card reveal">
+          <div class="price-name">Стандарт</div>
+          <div class="price-amount">
+            <span class="price-value">4 990 ₽</span>
+            <span class="price-per">за консультацию<br>50–60 мин</span>
+          </div>
+          <p class="price-desc">Спокойный формат записи в порядке очереди.</p>
+          <div class="price-speed"><strong>до 7 дней</strong> <span>ожидание записи</span></div>
+          <ul class="price-list">
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Полноценная консультация 50–60 минут</span></li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Онлайн или очно ⟶ Город</span></li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Запись <strong>в порядке очереди — до 7 дней</strong></span></li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Конфиденциальность и поддержка после сессии</span></li>
+          </ul>
+          <a class="btn btn-secondary" href="#cta">Записаться</a>
+        </div>
+
+        <div class="price-card featured reveal">
+          <span class="price-badge">Рекомендуем</span>
+          <div class="price-name">Приоритет</div>
+          <div class="price-amount">
+            <span class="price-value">9 990 ₽</span>
+            <span class="price-per">за консультацию<br>50–60 мин</span>
+          </div>
+          <p class="price-desc">Когда важно решить вопрос быстро.</p>
+          <div class="price-speed"><strong>24 часа</strong> <span>гарантированная запись</span></div>
+          <ul class="price-list">
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Всё из тарифа «Стандарт»</span></li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><strong>Гарантированная консультация в течение 24 часов</strong></span></li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><strong>Не успеваем в срок — возвращаем 100% оплаты</strong></span></li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Приоритетный слот в расписании</span></li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Связь до и после консультации</span></li>
+          </ul>
+          <span class="guarantee-pill">Гарантия 24 часа или возврат</span>
+          <a class="btn btn-primary" href="#cta">Записаться приоритетно</a>
+        </div>
+
+      </div>
+      <div class="pricing-trust reveal">
+        <span class="tag">Оплата онлайн</span>
+        <span class="tag">Чек</span>
+        <span class="tag">Полная конфиденциальность</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. Отзывы ============ -->
+  <section id="reviews" data-screen-label="Отзывы">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Отзывы</span>
+        <h2 class="h2">Что говорят <span class="accent-word">после работы</span></h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card reveal">
+          <p class="quote-text">«Пришла с постоянной тревогой — ушла с инструментами, которые правда работают.»</p>
+          <div class="quote-person">
+            <span class="glass-avatar"></span>
+            <span class="quote-name">⟶ Имя <small>работали с тревожностью</small></span>
+          </div>
+        </div>
+        <div class="review-card reveal">
+          <p class="quote-text">«Думали о разводе. После нескольких встреч научились слышать друг друга.»</p>
+          <div class="quote-person">
+            <span class="glass-avatar"></span>
+            <span class="quote-name">⟶ Имена пары <small>парная терапия</small></span>
+          </div>
+        </div>
+        <div class="review-card reveal">
+          <p class="quote-text">«Сын снова начал разговаривать с нами. Спасибо за бережность.»</p>
+          <div class="quote-person">
+            <span class="glass-avatar"></span>
+            <span class="quote-name">⟶ Имя <small>работа с подростком</small></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. FAQ ============ -->
+  <section id="faq" data-screen-label="FAQ">
+    <div class="container">
+      <div class="section-head centered reveal">
+        <span class="eyebrow">Вопросы</span>
+        <h2 class="h2">Частые <span class="accent-word">вопросы</span></h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Это конфиденциально? <span class="faq-icon">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Да. Всё, что вы рассказываете, остаётся между нами.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Онлайн так же эффективно, как очно? <span class="faq-icon">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Да, для большинства запросов — формат на ваш выбор.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Сколько нужно встреч? <span class="faq-icon">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Иногда хватает одной. Иногда — короткого курса. Решаем вместе, без навязывания.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Чем «Приоритет» отличается от «Стандарта»? <span class="faq-icon">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Только скоростью записи: «Приоритет» — консультация в течение 24 часов или возврат денег.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Как оплатить? <span class="faq-icon">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Онлайн, после записи. Чек предоставляется.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Что если мне не подойдёт? <span class="faq-icon">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>⟶ уточнить политику клиента.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. Финальный CTA ============ -->
+  <section class="section-lg" id="cta" data-screen-label="Финальный CTA">
+    <div class="container">
+      <div class="cta-card reveal">
+        <div class="cta-glow"></div>
+        <h2 class="h2">Первый шаг — <span class="accent-word">самый важный</span>.<br>Сделайте его сегодня.</h2>
+        <p class="lead" style="text-align: center;">Запишитесь на консультацию — отвечу лично и помогу выбрать удобный формат.</p>
+        <a class="btn btn-primary btn-lg" href="#cta">Записаться на консультацию</a>
+        <p class="cta-note">Свободные слоты на этой неделе · Ответ в течение дня</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11. Подвал ============ -->
+  <footer class="footer" data-screen-label="Подвал">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="#hero">
+            <span class="logo-mark">А</span>
+            <span class="logo-text">Александр ⟶ Фамилия</span>
+          </a>
+          <p>Психолог, 10 лет практики. Онлайн по всему миру и очно ⟶ Город.</p>
+        </div>
+        <div>
+          <h4>Разделы</h4>
+          <ul>
+            <li><a href="#hero">Главная</a></li>
+            <li><a href="#trust">Обо мне</a></li>
+            <li><a href="#audience">С чем работаю</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Тарифы</h4>
+          <ul>
+            <li><a href="#pricing">Стандарт — 4 990 ₽</a></li>
+            <li><a href="#pricing">Приоритет — 9 990 ₽</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <ul>
+            <li><a href="#cta">Telegram ⟶ заменить</a></li>
+            <li><a href="#cta">WhatsApp ⟶ заменить</a></li>
+            <li><a href="#cta">Почта ⟶ заменить</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Александр ⟶ Фамилия</span>
+        <span class="links">
+          <a href="#">Политика конфиденциальности</a>
+          <a href="#">Договор оферты</a>
+        </span>
+      </div>
+      <p class="footer-disclaimer">Консультации не заменяют экстренную психиатрическую помощь. При кризисном состоянии обратитесь в службу экстренной помощи.</p>
+    </div>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
