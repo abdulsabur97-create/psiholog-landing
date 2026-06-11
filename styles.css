@@ -160,23 +160,23 @@ h1, h2, h3 { text-wrap: balance; }
 
 .btn-lg { padding: 20px 36px; font-size: 17px; }
 
-/* ---------- Навигация ---------- */
-.nav {
+/* ---------- Хедер (лого + CTA) ---------- */
+.site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  padding: 16px 0;
+  padding: 14px 0;
   transition: background 0.3s ease;
   border-radius: 28px 28px 0 0;
 }
-.nav.scrolled {
+.site-header.scrolled {
   background: rgba(10, 6, 7, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
 }
-
-.nav-inner {
+.site-header-inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -203,90 +203,88 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .logo-text { font-weight: 700; font-size: 16px; line-height: 1.2; }
 .logo-text small { display: block; font-weight: 400; font-size: 12px; color: var(--text-muted); }
+.site-header .btn { padding: 12px 22px; min-height: 44px; font-size: 14px; flex: none; }
 
-.nav-menu {
+/* ---------- Tubelight-навбар (плавающая капсула со скользящей «лампой») ---------- */
+.tubelight-nav {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   gap: 4px;
-  background: var(--surface-1);
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 5px;
-  list-style: none;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.4);
 }
-.nav-menu a {
-  display: block;
-  padding: 9px 18px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  text-decoration: none;
-  transition: color 0.2s ease, background 0.2s ease;
-  white-space: nowrap;
-}
-.nav-menu a:hover { color: var(--text-primary); }
-.nav-menu a.active { background: var(--accent); color: #fff; }
-
-.nav-cta { flex: none; }
-.nav .btn { padding: 12px 22px; min-height: 44px; font-size: 14px; }
-
-.burger {
-  display: none;
-  width: 44px; height: 44px;
-  border-radius: 999px;
-  background: var(--surface-1);
-  border: 1px solid var(--border);
-  cursor: pointer;
-  flex-direction: column;
+.tubelight-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
 }
-.burger span {
-  width: 18px; height: 1.5px;
-  background: var(--text-primary);
-  transition: transform 0.25s ease, opacity 0.25s ease;
+.tubelight-item:hover { color: var(--text-primary); }
+.tubelight-item.active { color: var(--accent); }
+.tubelight-item:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+.tubelight-item .ti-icon { display: none; }
+.tubelight-item .ti-icon svg { display: block; width: 18px; height: 18px; }
+
+/* «Лампа» — скользящий индикатор активного пункта */
+.tubelight-lamp {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 0;
+  height: calc(100% - 12px);
+  border-radius: 999px;
+  background: rgba(245, 64, 46, 0.08);
+  z-index: 0;
+  pointer-events: none;
+  transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tubelight-lamp::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 0 18px 3px var(--accent-glow), 0 -3px 14px 2px var(--accent-glow);
 }
 
-.mobile-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: rgba(7, 4, 5, 0.96);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  padding: 24px;
-  flex-direction: column;
+/* Планшет/мобайл: бар уезжает вниз, текст → иконки */
+@media (max-width: 1024px) {
+  .site-header .btn { display: none; }
+  .tubelight-nav {
+    position: fixed;
+    left: 50%;
+    top: auto;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 100;
+  }
+  .tubelight-item { padding: 12px 18px; }
+  .tubelight-item .ti-text { display: none; }
+  .tubelight-item .ti-icon { display: block; }
+  .footer { padding-bottom: 104px; }
 }
-.mobile-overlay.open { display: flex; }
-.mobile-overlay-top { display: flex; justify-content: space-between; align-items: center; }
-.mobile-close {
-  width: 44px; height: 44px;
-  border-radius: 999px;
-  background: var(--surface-1);
-  border: 1px solid var(--border);
-  color: var(--text-primary);
-  font-size: 20px;
-  cursor: pointer;
-}
-.mobile-links {
-  list-style: none;
-  margin-top: 48px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.mobile-links a {
-  display: block;
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--text-primary);
-  text-decoration: none;
-  padding: 12px 0;
-}
-.mobile-overlay .btn { margin-top: auto; }
 
 /* ---------- Hero ---------- */
 .hero { padding: 56px 0 80px; position: relative; overflow: clip; border-radius: 28px 28px 0 0; }
@@ -851,9 +849,10 @@ h1, h2, h3 { text-wrap: balance; }
   .page-frame { margin: 8px; }
   section { padding: 48px 0; }
   section.section-lg { padding: 60px 0; }
-  .nav-menu, .nav-cta { display: none; }
-  .burger { display: flex; }
+  .logo-text small { display: none; }
   .hero { padding: 32px 0 56px; }
+  /* запас снизу, чтобы плавающий бар не перекрывал текст подвала */
+  .footer { padding-bottom: 104px; }
   .pricing-grid { grid-template-columns: 1fr; }
   /* «Приоритет» первым на mobile */
   .price-card.featured { order: -1; }

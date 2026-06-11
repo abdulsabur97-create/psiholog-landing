@@ -14,47 +14,41 @@
 
 <div class="page-frame">
 
-  <!-- ============ 1. Навигация ============ -->
-  <nav class="nav" id="nav" data-screen-label="Навигация">
-    <div class="container nav-inner">
+  <!-- ============ 1. Хедер + плавающий tubelight-навбар ============ -->
+  <header class="site-header" id="siteHeader" data-screen-label="Навигация">
+    <div class="container site-header-inner">
       <a class="logo" href="#hero">
         <span class="logo-mark">А</span>
         <span class="logo-text">Александр <small>Психолог · 10 лет практики</small></span>
       </a>
-      <ul class="nav-menu">
-        <li><a href="#hero" class="active">Главная</a></li>
-        <li><a href="#trust">Обо мне</a></li>
-        <li><a href="#audience">С чем работаю</a></li>
-        <li><a href="#pricing">Тарифы</a></li>
-        <li><a href="#reviews">Отзывы</a></li>
-      </ul>
-      <div class="nav-cta">
-        <a class="btn btn-primary" href="#cta">Записаться</a>
-      </div>
-      <button class="burger" id="burger" aria-label="Открыть меню">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
 
-  <!-- Mobile-меню -->
-  <div class="mobile-overlay" id="mobileOverlay">
-    <div class="mobile-overlay-top">
-      <a class="logo" href="#hero">
-        <span class="logo-mark">А</span>
-        <span class="logo-text">Александр</span>
-      </a>
-      <button class="mobile-close" id="mobileClose" aria-label="Закрыть меню">✕</button>
+      <nav class="tubelight-nav" id="tubelightNav" aria-label="Разделы сайта">
+        <span class="tubelight-lamp" id="tubelightLamp" aria-hidden="true"></span>
+        <a class="tubelight-item active" href="#hero">
+          <span class="ti-text">Главная</span>
+          <span class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>
+        </a>
+        <a class="tubelight-item" href="#trust">
+          <span class="ti-text">Обо мне</span>
+          <span class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        </a>
+        <a class="tubelight-item" href="#audience">
+          <span class="ti-text">С чем работаю</span>
+          <span class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+        </a>
+        <a class="tubelight-item" href="#pricing">
+          <span class="ti-text">Тарифы</span>
+          <span class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>
+        </a>
+        <a class="tubelight-item" href="#reviews">
+          <span class="ti-text">Отзывы</span>
+          <span class="ti-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        </a>
+      </nav>
+
+      <a class="btn btn-primary" href="#cta">Записаться</a>
     </div>
-    <ul class="mobile-links">
-      <li><a href="#hero">Главная</a></li>
-      <li><a href="#trust">Обо мне</a></li>
-      <li><a href="#audience">С чем работаю</a></li>
-      <li><a href="#pricing">Тарифы</a></li>
-      <li><a href="#reviews">Отзывы</a></li>
-    </ul>
-    <a class="btn btn-primary btn-lg" href="#cta">Записаться на консультацию</a>
-  </div>
+  </header>
 
   <!-- ============ 2. Hero ============ -->
   <section class="hero" id="hero" data-screen-label="Hero">

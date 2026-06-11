@@ -2,40 +2,54 @@
 (function () {
   'use strict';
 
-  // --- Sticky nav: фон при скролле ---
-  var nav = document.getElementById('nav');
+  // --- Хедер: фон при скролле ---
+  var header = document.getElementById('siteHeader');
   function onScroll() {
-    if (window.scrollY > 24) { nav.classList.add('scrolled'); }
-    else { nav.classList.remove('scrolled'); }
+    if (window.scrollY > 24) { header.classList.add('scrolled'); }
+    else { header.classList.remove('scrolled'); }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // --- Активный пункт меню по секциям ---
-  var menuLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-menu a'));
-  var sectionIds = menuLinks.map(function (a) { return a.getAttribute('href').slice(1); });
-  var sections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  // --- Tubelight-навбар: активный пункт + скользящая «лампа» ---
+  var nav = document.getElementById('tubelightNav');
+  var lamp = document.getElementById('tubelightLamp');
+  var items = Array.prototype.slice.call(nav.querySelectorAll('.tubelight-item'));
 
+  function moveLamp(item) {
+    if (!item) { return; }
+    lamp.style.left = item.offsetLeft + 'px';
+    lamp.style.width = item.offsetWidth + 'px';
+  }
+  function setActive(item) {
+    if (!item) { return; }
+    items.forEach(function (i) { i.classList.toggle('active', i === item); });
+    moveLamp(item);
+  }
+
+  // стартовая «лампа» под первым пунктом
+  setActive(items[0]);
+  // пересчёт после загрузки шрифтов и при ресайзе (текст ↔ иконки)
+  window.addEventListener('load', function () { moveLamp(nav.querySelector('.tubelight-item.active')); });
+  window.addEventListener('resize', function () { moveLamp(nav.querySelector('.tubelight-item.active')); });
+
+  items.forEach(function (item) {
+    item.addEventListener('click', function () { setActive(item); });
+  });
+
+  // --- Активный пункт по секции при скролле ---
+  var linkById = {};
+  items.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    if (document.getElementById(id)) { linkById[id] = a; }
+  });
+  var watched = Object.keys(linkById).map(function (id) { return document.getElementById(id); });
   var sectionObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        menuLinks.forEach(function (a) {
-          a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
-        });
-      }
+      if (entry.isIntersecting) { setActive(linkById[entry.target.id]); }
     });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  sections.forEach(function (s) { sectionObserver.observe(s); });
-
-  // --- Mobile-меню ---
-  var overlay = document.getElementById('mobileOverlay');
-  var burger = document.getElementById('burger');
-  var closeBtn = document.getElementById('mobileClose');
-  burger.addEventListener('click', function () { overlay.classList.add('open'); });
-  closeBtn.addEventListener('click', function () { overlay.classList.remove('open'); });
-  overlay.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () { overlay.classList.remove('open'); });
-  });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  watched.forEach(function (s) { sectionObserver.observe(s); });
 
   // --- FAQ аккордеон ---
   document.querySelectorAll('.faq-q').forEach(function (btn) {
